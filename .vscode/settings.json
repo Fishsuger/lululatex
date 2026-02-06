@@ -6,7 +6,7 @@
     "latex-workshop.intellisense.package.enabled": true,
     "latex-workshop.intellisense.unimathsymbols.enabled": true,
     "latex-workshop.latex.autoBuild.run": "onSave",
-    "latex-workshop.latex.recipe.default": "lastUsed",
+    "latex-workshop.latex.recipe.default": "XeLaTeX → Biber → XeLaTeX ×2 (with clean)",
     "latex-workshop.latex.build.forceRecipeUsage": true,
     "latex-workshop.latex.clean.fileTypes": [
         "*.aux",
@@ -37,10 +37,20 @@
         "*.vrb"
     ],
     "latex-workshop.latex.recipes": [
+        // {
+        //     "name": "latexmk for sustechthesis",
+        //     "tools": [
+        //         "latexmk-xelatex"
+        //     ]
+        // },
         {
-            "name": "latexmk for sustechthesis",
+            "name": "XeLaTeX → Biber → XeLaTeX ×2 (with clean)",
             "tools": [
-                "latexmk-xelatex"
+                "xelatex",
+                "biber",
+                "xelatex",
+                "xelatex",
+                "latexmk-clean"
             ]
         },
         {
@@ -51,21 +61,46 @@
         },
     ],
     "latex-workshop.latex.tools": [
+        // {
+        //     "name": "latexmk-xelatex",
+        //     "command": "latexmk",
+        //     "args": [
+        //         "-xelatex",
+        //         "-file-line-error",
+        //         "-halt-on-error",
+        //         "-interaction=nonstopmode",
+        //         "-synctex=1",
+        //         "-pv-",
+        //         "-pvc-",
+        //         "-outdir=%OUTDIR%",
+        //         "%DOCFILE%"
+        //     ],
+        //     "env": {}
+        // },
         {
-            "name": "latexmk-xelatex",
-            "command": "latexmk",
+            "name": "xelatex",
+            "command": "xelatex",
             "args": [
-                "-xelatex",
                 "-file-line-error",
                 "-halt-on-error",
                 "-interaction=nonstopmode",
-                "-synctex=1",
-                "-pv-",
-                "-pvc-",
-                "-outdir=%OUTDIR%",
                 "%DOCFILE%"
-            ],
-            "env": {}
+            ]
+        },
+        {
+            "name": "biber",
+            "command": "biber",
+            "args": [
+                "%DOCFILE%"
+            ]
+        },
+        {
+            "name": "latexmk-clean",
+            "command": "latexmk",
+            "args": [
+                "-c",
+                "%DOCFILE%"
+            ]
         },
         {
             "name": "make-thesis",
